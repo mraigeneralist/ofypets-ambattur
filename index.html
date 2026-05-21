@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ofypets — Store, Spa & Clinic | Ambattur, Chennai</title>
+  <meta name="description" content="Ofypets is your trusted pet store, grooming spa, and veterinary clinic in Ambattur, Chennai. Premium pet food, professional grooming, expert vet care — all under one roof." />
+  <meta property="og:title" content="Ofypets Store, Spa & Clinic — Ambattur" />
+  <meta property="og:description" content="Your neighbourhood pet paradise in Ambattur. Shop, groom, and care for your furry family." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    body { overflow-x: hidden; }
+
+    /* ─── TOKENS ─── */
+    :root {
+      --teal:       #00897B;
+      --teal-light: #4DB6AC;
+      --teal-dark:  #00695C;
+      --coral:      #FF6B6B;
+      --coral-light:#FF8E8E;
+      --amber:      #FFB300;
+      --cream:      #FFF8F0;
+      --white:      #FFFFFF;
+      --ink:        #1A2E2A;
+      --ink-soft:   #3D5550;
+      --muted:      #8AA8A2;
+      --border:     #D4EAE5;
+
+      --font-head: 'Baloo 2', cursive;
+      --font-body: 'DM Sans', sans-serif;
+
+      --radius-sm:  8px;
+      --radius-md:  16px;
+      --radius-lg:  28px;
+      --radius-xl:  48px;
+
+      --shadow-sm: 0 2px 12px rgba(0,137,123,0.10);
+      --shadow-md: 0 8px 32px rgba(0,137,123,0.15);
+      --shadow-lg: 0 20px 60px rgba(0,137,123,0.18);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--teal-light); border-radius: 99px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 5%;
+      background: rgba(255,248,240,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: var(--shadow-sm); }
+
+    .nav-logo {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: var(--teal-dark);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-logo span { color: var(--coral); }
+    .nav-logo .paw { font-size: 1.4rem; }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.9rem; font-weight: 500;
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+
+    .nav-cta {
+      background: var(--coral);
+      color: var(--white) !important;
+      padding: 10px 22px;
+      border-radius: 99px;
+      font-weight: 600 !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta:hover { background: #e55a5a !important; transform: translateY(-1px); }
+
+    /* hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; background: none; border: none;
+      aria-label: "Menu";
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--ink); border-radius: 2px;
+      transition: all 0.3s;
+    }
+    #menu-toggle { display: none; }
+    #menu-toggle:checked ~ .nav-links { display: flex; flex-direction: column; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 100px 5% 60px;
+      background: linear-gradient(135deg, #E0F2F1 0%, var(--cream) 60%);
+      position: relative; overflow: hidden;
+    }
+
+    /* decorative blobs */
+    .hero::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(77,182,172,0.25) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -60px; left: 10%;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255,107,107,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(0,137,123,0.1);
+      color: var(--teal-dark);
+      border: 1px solid rgba(0,137,123,0.25);
+      border-radius: 99px;
+      padding: 6px 16px;
+      font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero h1 {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 20px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero h1 .accent { color: var(--teal); }
+    .hero h1 .pop { color: var(--coral); }
+
+    .hero-desc {
+      font-size: 1.05rem; font-weight: 300;
+      color: var(--ink-soft);
+      max-width: 440px;
+      margin-bottom: 36px;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-buttons {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 99px;
+      font-size: 0.95rem; font-weight: 600;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    .btn-primary { background: var(--coral); color: var(--white); }
+    .btn-secondary {
+      background: var(--white);
+      color: var(--teal-dark);
+      border: 2px solid var(--border);
+    }
+
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 48px;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 1.9rem; font-weight: 800;
+      color: var(--teal-dark);
+    }
+    .stat-label {
+      font-size: 0.8rem; font-weight: 500;
+      color: var(--muted); text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-visual {
+      position: relative; z-index: 1;
+      display: flex; justify-content: center; align-items: center;
+    }
+
+    .hero-img-wrap {
+      position: relative;
+      width: 420px; max-width: 100%;
+    }
+    .hero-img-wrap::before {
+      content: '';
+      position: absolute; inset: -16px;
+      background: conic-gradient(from 0deg, var(--teal-light), var(--coral-light), var(--amber), var(--teal-light));
+      border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+      opacity: 0.3;
+      animation: morphBlob 8s ease-in-out infinite;
+    }
+    .hero-img-wrap img {
+      width: 100%; border-radius: 55% 45% 50% 50% / 55% 45% 55% 45%;
+      position: relative; z-index: 1;
+      filter: drop-shadow(0 20px 40px rgba(0,137,123,0.2));
+      animation: float 5s ease-in-out infinite;
+    }
+
+    /* floating badges */
+    .float-badge {
+      position: absolute;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      box-shadow: var(--shadow-md);
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.85rem; font-weight: 600;
+      color: var(--ink);
+      z-index: 2;
+    }
+    .float-badge.top-right { top: 10%; right: -10%; }
+    .float-badge.bottom-left { bottom: 12%; left: -8%; }
+    .float-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #4CAF50; }
+    .float-badge .star { color: var(--amber); }
+
+    /* ─── SECTION COMMON ─── */
+    section { padding: 90px 5%; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800; line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1rem; font-weight: 300;
+      color: var(--ink-soft);
+      max-width: 540px;
+      margin-bottom: 52px;
+    }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--white); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      border: 1.5px solid var(--border);
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-light));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--teal-light); }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 60px; height: 60px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(0,137,123,0.25);
+    }
+    .service-card:nth-child(2) .service-icon { background: linear-gradient(135deg, var(--coral), #c0392b); box-shadow: 0 6px 20px rgba(255,107,107,0.25); }
+    .service-card:nth-child(3) .service-icon { background: linear-gradient(135deg, var(--amber), #e67e22); box-shadow: 0 6px 20px rgba(255,179,0,0.25); }
+    .service-card:nth-child(4) .service-icon { background: linear-gradient(135deg, #7C4DFF, #512DA8); box-shadow: 0 6px 20px rgba(124,77,255,0.25); }
+    .service-card:nth-child(5) .service-icon { background: linear-gradient(135deg, #26C6DA, #0097A7); box-shadow: 0 6px 20px rgba(0,188,212,0.25); }
+    .service-card:nth-child(6) .service-icon { background: linear-gradient(135deg, #EC407A, #AD1457); box-shadow: 0 6px 20px rgba(236,64,122,0.25); }
+
+    .service-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--ink); margin-bottom: 10px;
+    }
+    .service-card p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.6; }
+
+    /* ─── ABOUT ─── */
+    #about {
+      background: linear-gradient(160deg, #E0F2F1 0%, var(--cream) 100%);
+    }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+    }
+    .about-img-stack { position: relative; }
+    .about-img-main {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .about-img-main img { width: 100%; height: 380px; object-fit: cover; }
+    .about-img-accent {
+      position: absolute;
+      bottom: -24px; right: -24px;
+      width: 44%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 4px solid var(--white);
+    }
+    .about-img-accent img { width: 100%; height: 160px; object-fit: cover; }
+
+    .about-text {}
+    .about-text h2 { margin-bottom: 20px; }
+    .about-text p {
+      font-size: 0.98rem; color: var(--ink-soft);
+      margin-bottom: 16px; line-height: 1.75;
+    }
+
+    .about-pillars {
+      display: flex; flex-direction: column; gap: 14px; margin-top: 28px;
+    }
+    .pillar {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+    }
+    .pillar-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .pillar h4 {
+      font-family: var(--font-head);
+      font-size: 0.95rem; font-weight: 700;
+      color: var(--ink); margin-bottom: 2px;
+    }
+    .pillar p { font-size: 0.85rem; color: var(--muted); }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials { background: var(--ink); }
+    #testimonials .section-tag { color: var(--teal-light); }
+    #testimonials .section-title { color: var(--white); }
+    #testimonials .section-sub { color: rgba(255,255,255,0.55); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .review-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: background 0.25s, transform 0.25s;
+    }
+    .review-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+
+    .review-stars { color: var(--amber); font-size: 0.9rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .review-text {
+      font-size: 0.92rem; color: rgba(255,255,255,0.8);
+      line-height: 1.7; margin-bottom: 20px;
+      font-style: italic;
+    }
+    .review-author {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .review-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; font-weight: 700; color: var(--white);
+      flex-shrink: 0;
+    }
+    .review-name {
+      font-size: 0.88rem; font-weight: 600; color: var(--white);
+    }
+    .review-date { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+    /* ─── GALLERY ─── */
+    #gallery { background: var(--white); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto auto;
+      gap: 12px;
+    }
+    .gallery-item {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-item:first-child {
+      grid-column: span 2; grid-row: span 2;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-item::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,105,92,0.4) 0%, transparent 50%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .gallery-item:hover::after { opacity: 1; }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      background: linear-gradient(135deg, #E0F2F1 0%, var(--cream) 100%);
+    }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: start;
+    }
+
+    .contact-info {}
+    .contact-info h2 { margin-bottom: 16px; }
+    .contact-info p { font-size: 0.97rem; color: var(--ink-soft); margin-bottom: 36px; }
+
+    .contact-items { display: flex; flex-direction: column; gap: 18px; margin-bottom: 36px; }
+    .contact-item {
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .contact-item-icon {
+      width: 46px; height: 46px; flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 14px rgba(0,137,123,0.25);
+    }
+    .contact-item-text strong {
+      display: block;
+      font-size: 0.85rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); margin-bottom: 2px;
+    }
+    .contact-item-text span, .contact-item-text a {
+      font-size: 0.97rem; color: var(--ink); font-weight: 500;
+      text-decoration: none;
+    }
+    .contact-item-text a:hover { color: var(--teal); }
+
+    .call-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--teal);
+      color: var(--white);
+      padding: 16px 32px;
+      border-radius: 99px;
+      font-size: 1rem; font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0,137,123,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .call-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,137,123,0.4); }
+
+    .map-wrap {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 3px solid var(--white);
+    }
+    .map-wrap iframe { width: 100%; height: 380px; border: none; display: block; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.65);
+      padding: 52px 5% 32px;
+    }
+    .footer-inner {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px; margin-bottom: 40px;
+    }
+    .footer-brand .nav-logo { margin-bottom: 14px; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 300px; }
+
+    .footer-col h4 {
+      font-family: var(--font-head);
+      font-size: 1rem; font-weight: 700;
+      color: var(--white); margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col ul a {
+      font-size: 0.88rem; color: rgba(255,255,255,0.55);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-col ul a:hover { color: var(--teal-light); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.82rem;
+    }
+    .footer-rating {
+      display: flex; align-items: center; gap: 6px;
+      color: var(--amber);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-14px); }
+    }
+    @keyframes morphBlob {
+      0%, 100% { border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
+      33%       { border-radius: 45% 55% 40% 60% / 60% 45% 55% 40%; }
+      66%       { border-radius: 55% 45% 60% 40% / 40% 55% 45% 60%; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid  { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid  { grid-template-columns: repeat(3, 1fr); }
+      .gallery-item:first-child { grid-column: span 2; }
+    }
+
+    @media (max-width: 768px) {
+      .hero          { grid-template-columns: 1fr; padding-top: 80px; text-align: center; }
+      .hero-visual   { display: none; }
+      .hero-desc     { margin: 0 auto 28px; }
+      .hero-buttons  { justify-content: center; }
+      .hero-stats    { justify-content: center; }
+
+      .about-inner   { grid-template-columns: 1fr; }
+      .about-img-stack { display: none; }
+
+      .contact-inner { grid-template-columns: 1fr; }
+
+      .reviews-grid  { grid-template-columns: 1fr; }
+
+      .gallery-grid  {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: none;
+      }
+      .gallery-item:first-child { grid-column: span 2; grid-row: span 1; }
+
+      .footer-inner  { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+
+      .hamburger { display: flex; }
+      .nav-links {
+        display: none;
+        position: fixed; top: 64px; left: 0; right: 0;
+        background: rgba(255,248,240,0.98);
+        backdrop-filter: blur(16px);
+        padding: 28px 5% 20px;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li a { font-size: 1.05rem; }
+    }
+
+    @media (max-width: 480px) {
+      section { padding: 64px 5%; }
+      .services-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2rem; }
+      .hero-stats { flex-wrap: wrap; gap: 18px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:first-child { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-logo" aria-label="Ofypets Home">
+    <span class="paw">🐾</span> Ofy<span>pets</span>
+  </a>
+
+  <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" onclick="document.getElementById('main-menu').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+
+  <ul class="nav-links" id="main-menu" role="list">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="home" aria-label="Hero">
+  <div class="hero-content">
+    <div class="hero-badge">⭐ 4.8 Rating · Ambattur, Chennai</div>
+    <h1>Your Pet's<br><span class="accent">Happy</span><br><span class="pop">Place.</span></h1>
+    <p class="hero-desc">
+      Store, Spa &amp; Clinic — all under one roof. Trusted by hundreds of pet parents in Ambattur for premium products, expert grooming, and compassionate veterinary care.
+    </p>
+    <div class="hero-buttons">
+      <a href="tel:+919080979132" class="btn btn-primary" aria-label="Call Ofypets">📞 Call Now</a>
+      <a href="#services" class="btn btn-secondary" aria-label="Explore services">Explore Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4.8★</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div>
+        <div class="stat-num">125+</div>
+        <div class="stat-label">Happy Reviews</div>
+      </div>
+      <div>
+        <div class="stat-num">7 Days</div>
+        <div class="stat-label">Open All Week</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <div class="hero-img-wrap">
+      <img src="https://picsum.photos/seed/ofypets-dog/500/500" alt="Happy pet" />
+      <div class="float-badge top-right">
+        <span class="dot"></span> Open Today
+      </div>
+      <div class="float-badge bottom-left">
+        <span class="star">★</span> 4.8 · 125 Reviews
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section id="services" aria-label="Our Services">
+  <div class="section-tag">What We Offer</div>
+  <h2 class="section-title">Everything Your Pet Deserves</h2>
+  <p class="section-sub">From nutritious food to full grooming and expert vet consultations — we've got every tail covered.</p>
+
+  <div class="services-grid">
+    <div class="service-card reveal" role="article">
+      <div class="service-icon" aria-hidden="true">🛍️</div>
+      <h3>Pet Store</h3>
+      <p>Wide selection of premium pet food, treats, accessories, and toys at surprisingly affordable prices. All top brands in stock.</p>
+    </div>
+    <div class="service-card reveal" role="article">
+      <div class="service-icon" aria-hidden="true">✂️</div>
+      <h3>Grooming Spa</h3>
+      <p>Professional bath, coat trimming, nail clipping, ear cleaning, and full spa treatment for dogs and cats. Your pet leaves looking gorgeous.</p>
+    </div>
+    <div class="service-card reveal" role="article">
+      <div class="service-icon" aria-hidden="true">💉</div>
+      <h3>Veterinary Clinic</h3>
+      <p>Expert vet consultations, vaccinations (Rabies, Kennel Cough &amp; more), microchipping, and health check-ups. Supervised by Dr. Santhosh.</p>
+    </div>
+    <div class="service-card reveal" role="article">
+      <div class="service-icon" aria-hidden="true">🦴</div>
+      <h3>Nutrition Advice</h3>
+      <p>Personalised feeding guidance for your breed and age. We carry Orijen, Royal Canin, and other premium nutrition brands.</p>
+    </div>
+    <div class="service-card reveal" role="article">
+      <div class="service-icon" aria-hidden="true">🔬</div>
+      <h3>Microchipping</h3>
+      <p>Permanent ID for your pet at highly reasonable rates. Quick, safe, and painless procedure done professionally in-store.</p>
+    </div>
+    <div class="service-card reveal" role="article">
+      <div class="service-icon" aria-hidden="true">🎀</div>
+      <h3>Pet Accessories</h3>
+      <p>Collars, leashes, beds, crates, shampoos, and everything your pet needs to live comfortably and stylishly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about" aria-label="About Ofypets">
+  <div class="about-inner">
+    <div class="about-img-stack reveal" aria-hidden="true">
+      <div class="about-img-main">
+        <img src="https://picsum.photos/seed/ofypets-store/600/400" alt="Inside Ofypets store" loading="lazy" />
+      </div>
+      <div class="about-img-accent">
+        <img src="https://picsum.photos/seed/ofypets-vet/400/200" alt="Vet consultation at Ofypets" loading="lazy" />
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">Ambattur's Most Loved Pet Destination</h2>
+      <p>
+        Ofypets was born from a simple belief — every pet deserves the best. Nestled in S V Nagar, Ambattur, we've grown into a full-service pet destination where store, spa, and clinic come together seamlessly.
+      </p>
+      <p>
+        Our team of passionate animal lovers works every day to ensure your furry, feathery, or scaly family members get the love and care they truly deserve — from the best food on the shelf to expert medical attention when needed.
+      </p>
+      <div class="about-pillars">
+        <div class="pillar reveal">
+          <div class="pillar-icon">❤️</div>
+          <div>
+            <h4>Genuine Care</h4>
+            <p>We treat every pet like our own. No shortcuts, no upselling — just honest service.</p>
+          </div>
+        </div>
+        <div class="pillar reveal">
+          <div class="pillar-icon">💰</div>
+          <div>
+            <h4>Affordable Prices</h4>
+            <p>Premium quality at prices that won't break the bank. Regularly complimented by our customers.</p>
+          </div>
+        </div>
+        <div class="pillar reveal">
+          <div class="pillar-icon">🏥</div>
+          <div>
+            <h4>Expert Team</h4>
+            <p>Our vet Dr. Santhosh and skilled grooming team ensure professional, qualified care every visit.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section id="testimonials" aria-label="Customer Reviews">
+  <div class="section-tag">What Pet Parents Say</div>
+  <h2 class="section-title">4.8 Stars from 125+ Reviews</h2>
+  <p class="section-sub">Don't just take our word for it — here's what the Ambattur pet community says about us.</p>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars" aria-label="5 stars">★★★★★</div>
+      <p class="review-text">"The place is neat and clean, which is always a big plus for me when it comes to pet care. Prices for pet food were surprisingly affordable — I could stock up without breaking the bank. Highly recommend!"</p>
+      <div class="review-author">
+        <div class="review-avatar" aria-hidden="true">A</div>
+        <div>
+          <div class="review-name">Anjali R.</div>
+          <div class="review-date">Pet Parent · Ambattur</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars" aria-label="5 stars">★★★★★</div>
+      <p class="review-text">"Wide range of pet essentials — food, treats, shampoos, accessories, toys. Everything neatly arranged. So many brands, from affordable to premium. The staff is friendly and knowledgeable. Truly impressed!"</p>
+      <div class="review-author">
+        <div class="review-avatar" aria-hidden="true">M</div>
+        <div>
+          <div class="review-name">Mohan K.</div>
+          <div class="review-date">Dog Owner · Chennai</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars" aria-label="5 stars">★★★★★</div>
+      <p class="review-text">"I got my pet microchipped here — the price was very reasonable compared to other private clinics. Dr. Santhosh performed the procedure smoothly and professionally. They genuinely care for pets."</p>
+      <div class="review-author">
+        <div class="review-avatar" aria-hidden="true">S</div>
+        <div>
+          <div class="review-name">Suresh P.</div>
+          <div class="review-date">Cat Parent · Ambattur</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GALLERY ─── -->
+<section id="gallery" aria-label="Photo Gallery">
+  <div class="section-tag">Gallery</div>
+  <h2 class="section-title">Happy Pets, Happy Moments</h2>
+  <p class="section-sub">A glimpse into the love and care that happens every day at Ofypets.</p>
+
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <img src="https://picsum.photos/seed/pet-dog1/600/500" alt="Freshly groomed dog" loading="lazy" />
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://picsum.photos/seed/pet-cat2/400/250" alt="Happy cat" loading="lazy" />
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://picsum.photos/seed/pet-store3/400/250" alt="Pet food aisle" loading="lazy" />
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://picsum.photos/seed/pet-spa4/400/250" alt="Grooming spa session" loading="lazy" />
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://picsum.photos/seed/pet-vet5/400/250" alt="Vet consultation" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact" aria-label="Contact Us">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="section-tag">Visit Us</div>
+      <h2 class="section-title">We're Open Every Day</h2>
+      <p>Drop by, call ahead, or just walk in — we're here 7 days a week to help you and your pet.</p>
+
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-item-icon" aria-hidden="true">📞</div>
+          <div class="contact-item-text">
+            <strong>Phone</strong>
+            <a href="tel:+919080979132" aria-label="Call +91 90809 79132">+91 90809 79132</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon" aria-hidden="true">📍</div>
+          <div class="contact-item-text">
+            <strong>Address</strong>
+            <span>Ambattur Red Hills Rd, S V Nagar,<br>Banu Nagar West, Ambattur,<br>Chennai – 600053</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon" aria-hidden="true">🕐</div>
+          <div class="contact-item-text">
+            <strong>Hours</strong>
+            <span>Monday – Sunday: 10:00 AM – 10:00 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="tel:+919080979132" class="call-btn" aria-label="Call Ofypets now">
+        📞 Call +91 90809 79132
+      </a>
+    </div>
+
+    <div class="map-wrap reveal">
+      <iframe
+        src="https://www.google.com/maps/embed/v1/place?key=AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFMBWY&q=place_id:ChIJT2o6XudjUjoR5QzPaUyx_vo"
+        title="Ofypets Store location on Google Maps"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" aria-label="Ofypets">🐾 Ofy<span>pets</span></a>
+      <p>Your neighbourhood pet paradise in Ambattur, Chennai. Store, spa, and clinic — all under one roof, every day of the week.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Pet Store</a></li>
+        <li><a href="#services">Grooming Spa</a></li>
+        <li><a href="#services">Vet Clinic</a></li>
+        <li><a href="#services">Microchipping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="tel:+919080979132">Call Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Ofypets Store, Spa &amp; Clinic. All rights reserved.</span>
+    <div class="footer-rating" aria-label="4.8 stars rating">★★★★★ 4.8 on Google</div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav shadow
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = (i % 3) * 0.08 + 's';
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Close mobile menu on link click
+  document.querySelectorAll('#main-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('main-menu').classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
